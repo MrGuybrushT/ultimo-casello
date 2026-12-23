@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Ultimo casello</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f7a4a'/%3E%3Cpath d='M2 10h12' stroke='%23fff4dc' stroke-width='3'/%3E%3Cpath d='M4 10h2m2 0h2m2 0h2' stroke='%23d7332b' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" hidden>
+    <ol id="exits" aria-label="Caselli"></ol>
+    <div id="clock"><b id="time">8:00</b><div id="heat" hidden></div><span id="status"></span></div>
+    <div id="arrest" hidden><span></span><i></i></div>
+    <div id="radio" aria-live="polite"></div>
+    <div id="pins"></div>
+    <div id="ears"></div>
+    <div id="count"></div>
+    <canvas id="mini"></canvas>
+    <div id="hint"></div>
+    <div id="car"><span id="car-name"></span><b id="speed">0</b><small>km/h</small><div id="body"><i></i></div></div>
+    <pre id="stats" hidden></pre>
+  </div>
+  <div id="map" hidden><canvas></canvas></div>
+
+  <main id="menu" class="card">
+    <h1>Ultimo casello</h1>
+    <p>L'allarme della banca suona. Al volante c'è uno di voi. Gli altri hanno una sirena, un pessimo carattere e otto minuti.</p>
+    <form id="enter">
+      <label>Come ti chiami <input id="name" maxlength="16" autocomplete="nickname" required /></label>
+      <button id="create" type="submit">Apri una stanza</button>
+      <div id="join-row"><label>Codice <input id="code" maxlength="6" autocomplete="off" spellcheck="false" /></label><button id="join" type="button">Entra</button></div>
+    </form>
+    <p class="error" id="menu-error" role="alert"></p>
+    <p class="small">Codice sorgente: AGPL-3.0. Nomi, facce e targhe sono inventati, la coupé nera purtroppo pure.</p>
+  </main>
+
+  <main id="lobby" class="card" hidden>
+    <header><h2 id="lobby-title">Stanza <b id="room-code"></b></h2><button id="copy" type="button">Copia l'invito</button></header>
+    <p id="outcome" hidden></p>
+    <ul id="people"></ul>
+    <div id="actions">
+      <button id="go" type="button"></button>
+      <label id="solo"><input type="checkbox" id="bot-thief" /> Guida un bot, noi facciamo le guardie</label>
+      <span id="wait"></span>
+    </div>
+    <p class="error" id="lobby-error" role="alert"></p>
+    <details open><summary>Come funziona</summary>
+      <div class="rules">
+        <section><h3>Il ladro</h3><p>Cinque caselli, tutti sbarrati da furgoni blindati che non si spostano. Dopo i primi due che provi, i complici ne liberano uno e la radio ti dice quale. Strade chiuse ogni volta diverse. Se nessuno ti guarda, accostati a un'auto ferma e tieni premuto <kbd>E</kbd>: poi guida piano, o ti riconoscono. La cornetta ti dice chi ha telefonato e perché, il cerchio sulla mappa dove ti cercano.</p></section>
+        <section><h3>Le guardie</h3><p>Vedete il ladro solo se ce l'avete davanti. Chi lo vede lo segna a tutti, e le frecce azzurre sull'asfalto portano all'ultima notizia evitando i cantieri. Per arrestarlo va tenuto fermo tre secondi con una volante accanto, oppure sfasciato. I posti di blocco, quelli con gli agenti ai lati, per voi si alzano. I cantieri con le ruspe no.</p></section>
+      </div>
+      <p class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o frecce per guidare, <kbd>Spazio</kbd> freno a mano, <kbd>E</kbd> cambia auto, <kbd>H</kbd> clacson, <kbd>R</kbd> rimettiti in strada, <kbd>Tab</kbd> mappa, <kbd>V</kbd> sterzo o "vai dove punti", <kbd>M</kbd> audio. Il gamepad funziona.</p>
+    </details>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

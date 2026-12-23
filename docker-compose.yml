@@ -1,0 +1,24 @@
+services:
+  ultimo-casello:
+    build: .
+    image: ultimo-casello:latest
+    container_name: ultimo-casello
+    restart: unless-stopped
+    # Solo in casa: per far giocare la rete locale, INDIRIZZO=0.0.0.0 docker compose up -d
+    ports:
+      - "${INDIRIZZO:-127.0.0.1}:${PORTA:-8080}:8080"
+    environment:
+      MAX_ROOMS: "${MAX_ROOMS:-8}"
+      CITTA: "${CITTA:-}"   # vuoto = città nuova a ogni partita, "disegnata" = quella disegnata a mano, un numero = sempre quella
+      # ALLOWED_ORIGINS: "https://casello.example.com"   # solo se la pagina arriva da un'altra origine
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 64
+    stop_grace_period: 10s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
